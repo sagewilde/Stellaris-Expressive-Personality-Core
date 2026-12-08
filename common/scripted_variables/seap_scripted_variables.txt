@@ -1,2 +1,2 @@
 # Mod Identifier
-@has_seap = 1
+@has_seap_ecc = 1

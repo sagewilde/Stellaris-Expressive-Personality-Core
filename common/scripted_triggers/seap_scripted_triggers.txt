@@ -1,6 +1,6 @@
 ### Mod Identifier
 
-has_seap = { always = yes }
+has_seap_ecc = { always = yes }
 
 ### Vanilla Overwrites
 
@@ -80,5 +80,101 @@ is_seap_personality = {
 		has_ai_personality = mirthful_bandits
 		has_ai_personality = cunning_raiders
 		has_ai_personality = seap_sample
+	}
+}
+
+is_valid_peaceful_counterculture = {
+	is_country_type = default
+	OR = {
+		has_trait = "trait_docile"
+		has_trait = "trait_conservational"
+	}
+	OR = {
+		has_trait = "trait_deviants"
+		has_trait = "trait_sedentary"
+	}
+	OR = {
+		AND = {
+			is_fanatic_pacifist = yes
+			is_green = yes
+		}
+		has_ethic = ethic_absolute_pacifist = yes
+	}
+	NOR = {
+		is_xenophobe = yes
+		is_authoritarian = yes
+		is_capitalism = yes
+	}
+	NOR = {
+		has_authority = auth_imperial
+		has_authority = auth_dictatorial
+		has_authority = auth_corporate
+	}
+	NOT = { has_murderous_civic_or_origin = yes }
+}
+
+is_valid_mirthful_bandits = {
+	is_country_type = default
+	is_capitalism = no
+	is_xenophobe = no
+	OR = {
+		has_valid_civic = civic_crusader_spirit_corporate
+		has_origin = origin_treasure_hunters
+	}
+	OR = {
+		has_valid_civic = civic_anarchy_utopia
+		has_valid_civic = civic_anarchy_ideals
+		has_valid_civic = civic_worker_coop
+	}
+}
+
+is_valid_cunning_raiders = {
+	is_country_type = default
+	OR = {
+		AND = {
+			OR = {
+				has_valid_civic = civic_void_reavers
+				has_valid_civic = civic_crusader_spirit_corporate
+				has_origin = origin_treasure_hunters
+			}
+			has_valid_civic = civic_criminal_heritage
+		}
+		AND = {
+			OR = {
+				has_valid_civic = civic_barbaric_despoilers
+				has_valid_civic = civic_barbaric_despoilers_corporate
+				has_valid_civic = civic_barbaric_despoilers_khan
+				has_valid_civic = PrimPlayer_civic_barbaric_despoilers_khan
+				has_valid_civic = civic_heirs_of_the_khan
+				has_origin = origin_heirs_of_the_khan
+			}
+			OR = {
+				has_valid_civic = civic_void_reavers
+				has_valid_civic = civic_crusader_spirit_corporate
+				has_origin = origin_treasure_hunters
+			}
+		}
+		has_valid_civic = civic_military_dictatorship_corporate
+	}
+}
+
+is_valid_humble_cooperative = {
+	is_country_type = default
+	is_socialism = yes
+	NOR = {
+		is_militarist = yes
+		is_xenophobe = yes
+	}
+	NOT = { has_murderous_civic_or_origin = yes }
+}
+
+is_valid_cynical_socialists = {
+	is_country_type = default
+	is_pacifist = no
+	is_socialism = yes
+	OR = {
+		is_industrial = yes
+		is_authoritarian = yes
+		has_trait = "trait_decadent"
 	}
 }
