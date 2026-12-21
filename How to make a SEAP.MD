@@ -54,7 +54,7 @@ Hell yeah, go nuts!
 Very. But it's doable.
 
 ## I don't wanna have a special line for every interaction. ##
-You can always use $VANILLA_DIALOGUE_OPTIONS$ in localization to use stuff that's already in the engine. No shame in it if you're tired.
+You can always use "$DEFAULT_GREETING_STRING$" to make them just say "Greetings!" instead. No shame in it if you're tired.
 
 ## Can you make X personality for me? ##
 Nope! But you can. I'm a firm believer in the idea that if you want to see something made, you should be able to make it yourself. PDScript is very easy to learn, and while documentation is hard to find, the Stellaris Modding Den on Discord has some very cool and very experienced people who will gladly help you learn.
@@ -62,15 +62,13 @@ Nope! But you can. I'm a firm believer in the idea that if you want to see somet
 ## I found a bug! ##
 Report it here using Github, or reach out to me in the Discussion tab on Steam. I'll try and fix this as soon as I can.
 
-Thanks for opening the Readme! Here are my notes on making this mod.
-
 ## I wanna make a personality like this! ##
 I figured you were going to ask that. Here's what you need to do.
 
 1- Start with a script. No, not a code script (unless you want to do that), I'm talking about an actual script for character dialogue. How does this empire want to be perceived by the galaxy? Think very carefully about the kind of image you want to project here. 
 ! Remember, if their civics, ethics, or government form changes, depending on how you key their personality, it could obliterate all the dialogue you have planned. If you can, try to key the personality requirements to something that can't change later in the game, like the Chosen civic, or a species portrait.
-! Don't try to skip out on work and only write a few lines. The way that the diplo-phrases files I wrote work, you'll have to deal with replacing EVERYTHING. You can always key default phrases in vanilla $using_dollar_quotes_like_this$, but you do still have to make a MYPERSONALITY_GREETING_01 statement. 
-! Relax, and take your time. Writing is hard work. And it's worth it to do it on your own, with your own brain. If you rush it, it'll come out like crap.
+! Don't try to skip out on work and only write a few lines. The way that the diplo-phrases files I wrote work, you'll have to deal with replacing EVERYTHING. You can always key default phrases in vanilla $using_dollar_quotes_like_this$, but you do still have to make a MYPERSONALITY_GREETING_01 statement. Just follow the Seap Sample personality files, and you'll do fine.
+! Relax, and take your time. Writing is hard work. And it's worth it to do it on your own, with your own brain. If you rush it, it'll come out like crap. And, in my honest opinion, no AI in the world will ever match the creativity and personality of a human touch.
 
 2- Decide how you want this personality to behave.
 As you've noticed, the Hippies and both of the Pirates have specific behaviors related to their personalities. That back-end functionality is difficult to maintain because it requires overwriting code in blocks frequently used by other mods. If you don't stay on top of things like updates and patches, you could end up breaking a lot of things without meaning to. The only reason I touch as many files as I do is because I'm one of the maintainers of E&CC. I know what changes are coming down the line, so I can prepare for them.
